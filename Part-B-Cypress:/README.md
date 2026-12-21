@@ -25,6 +25,7 @@ cypress/
     checkout-form.cy.js     Task 1 - Form Test 1
     assertions.cy.js        Task 2 - be.visible / have.text / have.attr / not.exist
     aliases.cy.js           Task 2 - .as() / cy.get('@alias')
+    extra-practice.cy.js    Bonus Tasks 
   support/
     commands.js             Task 2 - custom cy.login() command
     e2e.js                  loads commands.js before every spec
@@ -46,9 +47,4 @@ package.json
   `beforeEach()` so each `it()` starts from a logged-in state automatically.
 
 ## One thing I found difficult
-[Write 4-6 sentences here in your own words - e.g. a selector that kept
-matching the wrong element, an assertion that needed `contain.text` instead
-of `have.text`, or a race condition where Cypress checked the page before it
-finished rendering, and how you fixed it (devtools inspection, `cy.wait`,
-a different selector, etc.). This should describe your own experience
-running and debugging these tests.]
+One challenge I faced during Cypress testing was selecting the correct elements and handling dropdown assertions. Initially, one of my tests failed because I used have.attr to check the selected value of a dropdown. After investigating the issue, I learned that Cypress provides have.value for checking the current selected value. I updated the assertion and executed the tests again to verify the result. This helped me understand Cypress assertions, element selection, and automatic retry behavior.
